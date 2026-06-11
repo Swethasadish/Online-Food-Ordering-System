@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Cheese Burger",
+    "price": 150,
+    "stock": 20,
+    "description": "Juicy burger with melted cheese"
+  },
+  {
+    "id": 2,
+    "name": "Veg Pizza",
+    "price": 300,
+    "stock": 10,
+    "description": "Crispy pizza topped with veggies"
+  }
+]

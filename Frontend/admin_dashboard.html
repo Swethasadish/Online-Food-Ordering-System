@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TastyBite | Admin Dashboard</title>
+  <link rel="stylesheet" href="assets/admin_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-dashboard-body">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      🍔 <span>TastyBite</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li onclick="navigate('admin_dashboard.html')" class="active">🏠 Dashboard</li>
+      <li onclick="navigate('admin_users.html')">👥 Manage Users</li>
+      <li onclick="navigate('admin_profile.html')">🧑‍💼 Profile</li>
+      <li class="logout" onclick="logout()">🚪 Logout</li>
+    </ul>
+  </aside>
+
+  
+  <main class="main-content">
+    <header class="dashboard-header">
+      <h1>Welcome, Admin 👋</h1>
+      <p>Manage your restaurant efficiently with insights and control.</p>
+    </header>
+
+    <section class="dashboard-stats">
+      <div class="stat-card">
+        <h2>👥 Users</h2>
+        <p id="userCount">0</p>
+      </div>
+      <div class="stat-card">
+        <h2>📦 Orders</h2>
+        <p id="orderCount">0</p>
+      </div>
+      <div class="stat-card">
+        <h2>⭐ Reviews</h2>
+        <p>42</p>
+      </div>
+    </section>
+
+    <section class="quick-links">
+      <div class="quick-card" onclick="navigate('admin_manage_users.html')">
+        <h3>Manage Users</h3>
+        <p>View and control registered customers.</p>
+      </div>
+
+      <div class="quick-card" onclick="navigate('admin_manage_orders.html')">
+        <h3>Manage Orders</h3>
+        <p>Track and fulfill customer orders easily.</p>
+      </div>
+
+      <div class="quick-card" onclick="navigate('admin_profile.html')">
+        <h3>Profile Settings</h3>
+        <p>Update admin info and security settings.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  
+  function navigate(page) {
+    window.location.href = page;
+  }
+
+ 
+  function logout() {
+    alert("Logged out successfully!");
+    window.location.href = "admin_login.html";
+  }
+
+ 
+  fetch("http://localhost:5000/admin/users")
+    .then(res => res.json())
+    .then(data => document.getElementById("userCount").innerText = data.length);
+
+  fetch("http://localhost:5000/admin/orders")
+    .then(res => res.json())
+    .then(data => document.getElementById("orderCount").innerText = data.length);
+
+  
+  fetch("http://localhost:5000/admin/reviews")
+    .then(res => res.json())
+    .then(data => document.querySelector(".stat-card:nth-child(3) p").innerText = data.length);
+</script>
+
+
+</body>
+</html>

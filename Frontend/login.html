@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TastyBite</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-box">
+      <h2>Welcome Back 👋</h2>
+      <p>Login to continue ordering your favorite meals!</p>
+
+      <form>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn full-btn">Login</button>
+
+        <p class="auth-footer">
+          Don’t have an account? <a href="register.html">Register here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+  <script>
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.querySelector('input[type="email"]').value;
+  const password = document.querySelector('input[type="password"]').value;
+
+  const res = await fetch("http://localhost:5000/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const data = await res.json();
+  alert(data.message);
+
+  if (res.ok) {
+    localStorage.setItem("userEmail", email);
+    window.location.href = "order.html";
+  }
+});
+</script>
+
+</body>
+</html>

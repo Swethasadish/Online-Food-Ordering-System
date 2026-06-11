@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Food - TastyBite</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+
+<header class="navbar">
+  <div class="logo">🍴 TastyBite</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="login.html">Logout</a>
+    <a href="orderHistory.html">Order history</a>
+    <a href="review.html">Reviews</a>
+  </nav>
+</header>
+
+
+<section class="menu">
+  <h2>Order Your Favorite Meals</h2>
+  <div class="menu-grid" id="foodMenu"></div>
+</section>
+
+
+<aside class="cart" id="cart">
+  <h3>My Cart 🛒</h3>
+  <div id="cartItems"></div>
+  <p>Total: ₹<span id="cartTotal">0</span></p>
+  <button id="placeOrderBtn" class="full-btn">Place Order</button>
+</aside>
+
+<script>
+const dishes = [
+  {id:1,name:"Cheese Burger",desc:"Juicy beef patty with cheese & veggies",price:120,img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600"},
+  {id:2,name:"Italian Pizza",desc:"Wood-fired pizza with basil & mozzarella",price:250,img:"https://th.bing.com/th/id/OIP.6MlRXniWEwVogacJYqDc4gHaFw?w=191&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"},
+  {id:3,name:"Classic Pasta",desc:"Creamy pasta with Italian herbs",price:180,img:"https://img.freepik.com/premium-photo/classic-italian-pasta-penne-parmesan-cheese-dark-table-penne-pasta-with-sauce-top-view-generative-ai_47243-2249.jpg"},
+  {id:4,name:"Ice Cream Delight",desc:"Cool dessert to sweeten your day",price:90,img:"https://www.chocolatemoosey.com/wp-content/uploads/2016/04/Fried-Ice-Cream-Sundaes-3227.jpg"},
+  {id:5,name:"Grilled Sandwich",desc:"Toasted sandwich with fresh veggies",price:100,img:"https://i.pinimg.com/originals/35/3f/cb/353fcb5d8ebabf7c01c2606bfde7a0af.png"},
+  {id:6,name:"Fried Chicken",desc:"Crispy golden fried chicken",price:220,img:"https://th.bing.com/th/id/OIP.V9Tbkb9fKKAMeUmzvTWmCAHaJQ?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"},
+  {id:7,name:"Veggie Salad",desc:"Healthy mix of fresh vegetables",price:150,img:"https://tse2.mm.bing.net/th/id/OIP.1XVCrv91SKTwnjyen28KfgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"},
+  {id:8,name:"Chocolate Cake",desc:"Rich and moist chocolate cake",price:180,img:"https://tse2.mm.bing.net/th/id/OIP.tN5aBEz732FyXo7D_w_0RwHaLH?rs=1&pid=ImgDetMain&o=7&rm=3"},
+  {id:9,name:"Sushi Platter",desc:"Fresh sushi with soy sauce",price:350,img:"https://tse1.mm.bing.net/th/id/OIP.xB-rN4OosiwT7PbMYQR-sAHaFj?rs=1&pid=ImgDetMain&o=7&rm=3"},
+  {id:10,name:"Pancakes",desc:"Fluffy pancakes with syrup",price:140,img:"https://tse3.mm.bing.net/th/id/OIP.eM8E5vtqZj4s7Sr80LbkuQHaLH?rs=1&pid=ImgDetMain&o=7&rm=3"},
+  {id:11,name:"Tacos",desc:"Mexican tacos with salsa",price:200,img:"https://www.samtell.com/hs-fs/hubfs/Blogs/Four-Scrumptous-Tacos-Lined-up-with-ingredients-around-them-1.jpg?width=1800&name=Four-Scrumptous-Tacos-Lined-up-with-ingredients-around-them-1.jpg"},
+  {id:12,name:"Fruit Juice",desc:"Freshly squeezed fruit juice",price:80,img:"https://tse2.mm.bing.net/th/id/OIP.v06DztX8wZrUuhghohV5RgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"}
+];
+
+const menuDiv = document.getElementById('foodMenu');
+const cartDiv = document.getElementById('cartItems');
+let cart = [];
+
+function renderMenu() {
+  menuDiv.innerHTML = '';
+  dishes.forEach(dish => {
+    menuDiv.innerHTML += `
+      <div class="menu-item">
+        <img src="${dish.img}" alt="${dish.name}">
+        <h3>${dish.name}</h3>
+        <p>${dish.desc}</p>
+        <p>Price: ₹${dish.price}</p>
+        <input type="number" min="1" value="1" id="qty-${dish.id}">
+        <button class="btn" onclick="addToCart(${dish.id})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+function addToCart(id) {
+  const qty = parseInt(document.getElementById(`qty-${id}`).value);
+  const dish = dishes.find(d => d.id === id);
+  const cartItem = cart.find(item => item.id === id);
+
+  if(cartItem) cartItem.qty += qty;
+  else cart.push({ ...dish, qty });
+
+  renderCart();
+}
+
+function renderCart() {
+  cartDiv.innerHTML = '';
+  let total = 0;
+
+  cart.forEach(item => {
+    total += item.price * item.qty;
+    cartDiv.innerHTML += `<p>${item.name} x ${item.qty} = ₹${item.price*item.qty}</p>`;
+  });
+
+  document.getElementById('cartTotal').innerText = total;
+}
+
+document.getElementById('placeOrderBtn').addEventListener('click', async () => {
+  if(cart.length === 0) return alert("Cart is empty!");
+
+  const email = localStorage.getItem("userEmail");
+  if (!email) return alert("Please login first.");
+
+  const orderData = {
+    email,
+    items: cart,
+    total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+    orderedOn: new Date()
+  };
+
+  const res = await fetch("http://localhost:5000/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(orderData)
+  });
+
+  const data = await res.json();
+  if (res.ok) {
+    alert(`Order placed! Your Order ID: ${data.orderId}`);
+    cart = [];
+    renderCart();
+    window.location.href = "orderHistory.html"; // redirect to order history
+  } else {
+    alert(data.message);
+  }
+});
+
+renderMenu();
+</script>
+
+</body>
+</html>

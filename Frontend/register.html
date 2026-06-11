@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - TastyBite</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-box">
+      <h2>Create Account 🍔</h2>
+      <p>Join TastyBite today and enjoy delicious food at your doorstep!</p>
+
+      <form>
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email"placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="input-group">
+          <label>Address</label>
+          <input type="text" id ="address" name="address" placeholder="Enter your address" required>
+        </div>
+
+        <button type="submit" class="btn full-btn">Register</button>
+
+        <p class="auth-footer">
+          Already have an account? <a href="login.html">Login here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+  <script>
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.querySelector('input[name="name"]').value;
+  const email = document.querySelector('input[name="email"]').value;
+  const phone = document.querySelector('input[name="phone"]').value;
+  const password = document.querySelector('input[name="password"]').value;
+  const address = document.querySelector('input[name="address"]').value;
+  const res = await fetch("http://localhost:5000/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, phone, password, address }),
+  });
+
+  const data = await res.json();
+  alert(data.message);
+
+  if (res.ok) window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

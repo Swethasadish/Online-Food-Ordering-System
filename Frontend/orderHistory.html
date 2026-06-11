@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - TastyBite</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍴 TastyBite</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="order.html" class="active">Orders</a>
+    <a href="profile.html">Profile</a>
+    <a href="login.html">Logout</a>
+    <a href="review.html">Reviews</a>
+  </nav>
+</header>
+
+<section class="menu">
+  <h2>My Orders</h2>
+  <div id="ordersList"></div>
+</section>
+
+<script>
+async function loadOrders() {
+  const email = localStorage.getItem("userEmail");
+  if (!email) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const res = await fetch(`http://localhost:5000/orders/${email}`);
+  const orders = await res.json();
+
+  const ordersList = document.getElementById("ordersList");
+  if (orders.length === 0) {
+    ordersList.innerHTML = "<p>No orders yet!</p>";
+    return;
+  }
+
+  ordersList.innerHTML = '';
+  orders.forEach(order => {
+    let itemsHtml = order.items.map(i => `<li>${i.name} x ${i.qty} = ₹${i.price*i.qty}</li>`).join('');
+    ordersList.innerHTML += `
+      <div class="menu-item" style="padding:15px; text-align:left;">
+        <h3>Order ID: ${order.orderId}</h3>
+        <ul>${itemsHtml}</ul>
+        <p>Total: ₹${order.total}</p>
+        <p>Ordered On: ${new Date(order.orderedOn).toLocaleString()}</p>
+      </div>
+    `;
+  });
+}
+
+loadOrders();
+</script>
+</body>
+</html>

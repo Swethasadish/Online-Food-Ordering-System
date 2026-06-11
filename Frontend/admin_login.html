@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | TastyBite</title>
+  <link rel="stylesheet" href="assets/admin_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <div class="admin-login-wrapper">
+    <div class="admin-login-box">
+      <div class="admin-logo">
+        🍽️ <span>TastyBite</span>
+      </div>
+      <h2 class="admin-title">Admin Panel Login</h2>
+      <p class="admin-subtitle">Access the management dashboard</p>
+
+      <form id="adminLoginForm">
+        <div class="input-field">
+          <input type="text" id="username" required>
+          <label>Username (Email)</label>
+        </div>
+
+        <div class="input-field">
+          <input type="password" id="password" required>
+          <label>Password</label>
+        </div>
+
+        <button type="submit" class="admin-btn">Login</button>
+        <p class="admin-return">← Back to <a href="index.html">Home</a></p>
+      </form>
+    </div>
+  </div>
+
+  
+  <script>
+    document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      const res = await fetch("http://localhost:5000/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.message);
+        return;
+      }
+      alert(data.message);
+      
+      localStorage.setItem("adminEmail", data.admin.email);
+
+      
+      window.location.href = "admin_dashboard.html";
+    });
+  </script>
+</body>
+</html>
